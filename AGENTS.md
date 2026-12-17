@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- NEXUS AI uses the user-selected OpenRouter SDK only in `src/lib/nexus-chat.server.ts`; keep its key and exact free NVIDIA model on the server so browser code never gains provider credentials or model routing control.

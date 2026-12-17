@@ -1,9 +1,9 @@
 # Roadmap
 
 - [x] Revisar la guía de NEXUS SUPPORT AI y el chatbot existente.
-- [ ] Solicitar la clave de OpenRouter y comprobar el modelo NVIDIA gratuito.
-- [ ] Conectar el chat al backend con validación, privacidad y manejo de errores.
-- [ ] Convertir la experiencia en un tutor educativo sobre computación en la nube.
-- [ ] Conservar historial, sugerencias y controles; añadir copiado, valoración, reinicio y ayuda humana honesta.
+- [x] Solicitar la clave de OpenRouter y comprobar el modelo NVIDIA gratuito.
+- [x] Conectar el chat al backend con validación, privacidad y manejo de errores.
+- [x] Convertir la experiencia en un tutor educativo sobre nubes meteorológicas: tipos, formación, clima y observación del cielo.
+- [x] Conservar historial, sugerencias y controles; añadir copiado, valoración, reinicio y ayuda humana honesta.
 - [ ] Probar las reglas, la compilación y una conversación real si hay clave disponible.
 - [ ] Guardar los cambios en Git.
