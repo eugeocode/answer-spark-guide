@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Bot,
@@ -115,6 +115,7 @@ function Index() {
   const [support, setSupport] = useState<SupportForm>(EMPTY_SUPPORT);
   const [supportStatus, setSupportStatus] = useState<"idle" | "copied" | "error">("idle");
   const endRef = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
   const askNexus = useServerFn(askNexusQuestion);
 
   const chatMutation = useMutation<NexusChatResult, Error, ChatVariables>({
@@ -440,7 +441,7 @@ function Index() {
             </button>
           </div>
           <label className="mt-2 flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
-            <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 shrink-0" />
+            <input type="checkbox" checked={consent} disabled={!hydrated} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 shrink-0" />
             <span>Acepto que mis preguntas y el contexto reciente se procesen mediante OpenRouter y NVIDIA para recibir una respuesta. El historial de preguntas se guarda solo en este navegador. Enter para enviar; Shift + Enter para una nueva línea.</span>
           </label>
         </form>

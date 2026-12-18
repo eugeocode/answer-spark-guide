@@ -94,6 +94,15 @@ export function stripUnverifiedLinks(value: string) {
     .replace(/(?:https?:\/\/|www\.)\S+/gi, "[enlace no verificado omitido]");
 }
 
+export function cleanModelText(value: string) {
+  return stripUnverifiedLinks(value)
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/`([^`]+)`/g, "$1")
+    .trim();
+}
+
 export function isExpectedFreeTextModel(model: {
   id: string;
   pricing: { prompt: string; completion: string };

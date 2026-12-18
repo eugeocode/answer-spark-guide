@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  cleanModelText,
   isExpectedFreeTextModel,
   NEXUS_MODEL_ID,
   nexusChatInputSchema,
@@ -64,5 +65,9 @@ describe("verified model and references", () => {
   it("removes links invented by the model", () => {
     expect(stripUnverifiedLinks("Fuente: https://inventada.example/nube")).not.toContain("inventada.example");
     expect(stripUnverifiedLinks("[Atlas](https://inventada.example)")).toBe("Atlas");
+  });
+
+  it("presents model markdown as clean readable text", () => {
+    expect(cleanModelText("## Nubes\nLas **nubes** dispersan `toda` la luz.")).toBe("Nubes\nLas nubes dispersan toda la luz.");
   });
 });

@@ -2,11 +2,11 @@ import { OpenRouter } from "@openrouter/sdk";
 import { OpenRouterError } from "@openrouter/sdk/models/errors";
 
 import {
+  cleanModelText,
   isExpectedFreeTextModel,
   NEXUS_MODEL_ID,
   redactPersonalData,
   selectOfficialSources,
-  stripUnverifiedLinks,
   type NexusChatInput,
   type NexusChatResult,
 } from "./nexus-chat";
@@ -153,7 +153,7 @@ export async function generateNexusReply(
       }
     }
 
-    const cleanAnswer = stripUnverifiedLinks(answer).trim();
+    const cleanAnswer = cleanModelText(answer);
     if (!cleanAnswer) {
       if (refusal.trim()) {
         return failure("provider", "NVIDIA no pudo responder a esta solicitud. Reformula tu pregunta sobre nubes sin incluir datos sensibles.");
