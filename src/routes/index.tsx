@@ -434,6 +434,7 @@ function Index() {
               rows={1}
               placeholder={consent ? "Pregunta sobre una nube o el clima…" : "Acepta el procesamiento para escribir…"}
               disabled={!consent || thinking}
+              style={{ resize: "none" }}
               className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl bg-background px-4 py-3 text-sm shadow-none focus-visible:ring-2"
             />
             <button type="submit" disabled={thinking || !input.trim() || !consent} aria-label="Enviar pregunta" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:opacity-90 disabled:opacity-40">
@@ -441,7 +442,7 @@ function Index() {
             </button>
           </div>
           <label className="mt-2 flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
-            <input type="checkbox" checked={consent} disabled={!hydrated} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 shrink-0" />
+            <input type="checkbox" checked={consent} disabled={!hydrated} onChange={(event) => setConsent(event.target.checked)} style={{ accentColor: "var(--primary)" }} className="mt-0.5 shrink-0" />
             <span>Acepto que mis preguntas y el contexto reciente se procesen mediante OpenRouter y NVIDIA para recibir una respuesta. El historial de preguntas se guarda solo en este navegador. Enter para enviar; Shift + Enter para una nueva línea.</span>
           </label>
         </form>
