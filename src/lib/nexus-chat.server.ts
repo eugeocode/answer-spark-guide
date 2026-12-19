@@ -1,4 +1,4 @@
-?import { OpenRouter } from "@openrouter/sdk";
+import { OpenRouter } from "@openrouter/sdk";
 import { OpenRouterError } from "@openrouter/sdk/models/errors";
 import {
   isAuthorizedResponseModel,
